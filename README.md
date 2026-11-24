@@ -18,7 +18,7 @@ We publish this fork for four reasons.
 ## What you need to know before you use it
 
 - **This package defines the same modules as glisten** (`glisten`, `glisten/...`). A project cannot depend on both `glisten` and `dream_socket_server`. Gleam stops the build with a duplicate module error.
-- **The code is glisten 9.0.1 plus our two changes, and nothing else.** We do not rename, reformat or restyle glisten's source. What is published here is what we send upstream.
+- **The code is glisten 9.0.1 plus our three changes, and nothing else.** We do not rename, reformat or restyle glisten's source. What is published here is what we send upstream.
 - **It is temporary.** When a glisten release contains the fix, Dream goes back to `glisten`, and this package gets a final release that says so.
 - **Report problems with this package to [TrustBound/glisten](https://github.com/TrustBound/glisten/issues), not to the glisten maintainers.** They did not publish it and do not support it.
 
@@ -29,12 +29,15 @@ changed: no source file is renamed, reformatted or restyled.
 
 1. **The package name.** It is `dream_socket_server`. The modules are still
    `glisten` and `glisten/...`.
-2. **Two changes to the code.** Each one is its own commit with a test.
+2. **Three changes to the code.** Each one is its own commit with a test.
    - Stop setting `buffer` on the socket to the `recbuf` size. glisten set
      every socket's read buffer to the size of the kernel's receive buffer,
      which held a large buffer for every read under load.
    - Add `glisten.with_buffer_size` to set the socket `buffer`, for anyone
      who wants a different size.
+   - Start the connection factory before the listener and the acceptors.
+     Before this, a connection that arrived while the server started or
+     stopped was accepted and then closed with no answer.
 
 3. **Three files for the package itself.** This notice at the top of the
    README, the `dream_socket_server 1.0.0` entry in `CHANGELOG.md`, and

@@ -1,3 +1,15 @@
+# dream_socket_server 1.0.1
+
+One more change to glisten:
+
+- Start the connection factory before the listener and the acceptors. Before
+  this, a connection that arrived while the server started or stopped was
+  accepted and then closed with no answer, because the process that takes
+  over a new connection was not there yet, or was already gone
+
+Tests: 7 run, 0 failed. The new test checks the start order of the three
+processes. It fails without the change.
+
 # dream_socket_server 1.0.0
 
 First release of the dream_socket_server fork. It is glisten 9.0.1 with the
